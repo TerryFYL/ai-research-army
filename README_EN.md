@@ -294,6 +294,7 @@ TEAM.md        team and handoff overview
 | Journal toolkit | `/journal match` / `/journal benchmark` / `/journal template` |
 | Drafting | `/manuscript-draft` |
 | Quality review | `/quality-review` |
+| Pre-submission fatal-flaw review | `/medical-manuscript-review` |
 | Submission package | `/submit-package` |
 | Delivery | `/delivery` |
 

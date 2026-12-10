@@ -302,6 +302,7 @@ TEAM.md        团队角色与协作关系
 | 期刊工具 | `/journal match` 等 | 选刊、对标、格式要求 |
 | 论文撰写 | `/manuscript-draft` | IMRAD 初稿 |
 | 质量审查 | `/quality-review` | 八层质控与打回 |
+| 拒稿死因严审 | `/medical-manuscript-review` | 本地零上传 `.docx/.md/.pdf` 严审（符号算术源 + 三层去相关子代理 + 极简单文件 HTML 报告） |
 | 投稿打包 | `/submit-package` | 生成投稿包 |
 | 最终交付 | `/delivery` | 生成对外可交付目录 |
 

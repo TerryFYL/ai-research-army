@@ -1,0 +1,66 @@
+{
+  "manuscript_title": "Triglyceride-Glucose Index and Incident Carotid Plaque in Adults: A Cross-Sectional Study",
+  "input_format": "docx",
+  "study_design_detected": "横断面观察性研究 (Cross-sectional Study)",
+  "review_mode": "SINGLE_MODEL_DECORRELATED_3_SEAT",
+  "sources_summary": [
+    "Python 符号算术源",
+    "盲除叙事方法学席",
+    "全稿证据—主张席",
+    "反方证伪仲裁席"
+  ],
+  "pruned_boilerplate_count": 3,
+  "overall_verdict": "Major Reject · 命中 2 项必拒硬伤",
+  "verdict_note": "数据自洽性与因果表述存在外审一票否决项，改完以下 4 点再投",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "FATAL",
+      "category": "表文数字失配",
+      "margin_note": "Fatal #01 · denominator drift",
+      "title": "主分析人群分母跳变（正文 412 例 vs 表 1 合计 400 例）",
+      "why_reject": "摘要与结果声明纳入 N=412，但 Table 1 斑块组(186)与无斑块组(214)相加仅 400 例且无缺失说明，审稿人会直接质疑数据拼凑。",
+      "evidence": "Abstract ¶2 & Results ¶1 (N = 412) vs Table 1 Headers (186 + 214 = 400)",
+      "minimal_fix": "回查清洗脚本确认 12 例去向：若系协变量缺失未入表，在流程图与 Table 1 脚注补齐说明。",
+      "corroborated_by": ["符号算术源", "盲除叙事席"]
+    },
+    {
+      "id": "F02",
+      "severity": "FATAL",
+      "category": "结论越界",
+      "margin_note": "Fatal #02 · causal overreach",
+      "title": "单时点横断面设计直接下「发病预测与降脂预防」因果结论",
+      "why_reject": "暴露与颈动脉超声系同一体检时点采集，无法排除反向因果，但标题用 Incident 且结论声称降低 TyG 可预防斑块发生。",
+      "evidence": "Methods ¶1 (single health checkup) vs Title ('Incident') & Abstract ¶4 ('prevents plaque')",
+      "minimal_fix": "标题去掉 Incident 改为 Prevalence/Association，全文预防/因果措辞降级为统计学独立关联。",
+      "corroborated_by": ["全稿证据—主张席"]
+    },
+    {
+      "id": "F03",
+      "severity": "MAJOR",
+      "category": "统计抄表矛盾",
+      "margin_note": "Major #03 · CI vs P-value clash",
+      "title": "亚组 OR 的 95% 置信区间跨过 1.0，同行却标显著 P = 0.018",
+      "why_reject": "糖尿病亚组 OR = 1.42 (95% CI: 0.94–2.15) 含无效值 1.0，双侧 Wald 检验数学上不可能得出 P = 0.018。",
+      "evidence": "Table 2, Row 4 ('Diabetes subgroup: OR 1.42, 95% CI 0.94–2.15, P = 0.018')",
+      "minimal_fix": "核对统计软件原始输出单，修正疑似把交互项 P-interaction 错填进亚组效应列的串行错误。",
+      "corroborated_by": ["符号算术源", "盲除叙事席"]
+    },
+    {
+      "id": "F04",
+      "severity": "MAJOR",
+      "category": "混杂与过拟合",
+      "margin_note": "Major #04 · confounding & EPV",
+      "title": "未校正他汀用药史核心混杂，且高龄亚组回归严重过拟合 (EPV = 3.1)",
+      "why_reject": "他汀类药物同时显著改变血脂（TyG 分子）与斑块稳定性，漏调该混杂会使主效应失真；高龄亚组仅 28 例阳性却塞入 9 个协变量。",
+      "evidence": "Methods ¶3 (covariate list lacks statin/lipid-lowering therapy) & Table 2 Row 6 (28 events / 9 vars)",
+      "minimal_fix": "主模型补入降脂药使用史（若无记录须在 Limitations 首条坦白）；事件数 <50 的亚组删除多变量回归。",
+      "corroborated_by": ["盲除叙事席"]
+    }
+  ],
+  "fix_order": [
+    "先核清 Table 1 缺失的 12 例样本与 Table 2 第 4 行矛盾的 P 值（消除数据可信度红旗）",
+    "删除标题中的 Incident，把摘要与讨论全部因果/预防措辞改为横断面关联表述",
+    "在主回归模型补充他汀降脂药混杂校正，并删去事件数不足的高龄亚组多因素模型"
+  ]
+}

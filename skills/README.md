@@ -36,6 +36,8 @@ Skill 安装到 `~/.claude/skills/` 后，可以通过斜杠命令显式调用�
     SKILL.md
   quality-review/
     SKILL.md
+  medical-manuscript-review/
+    SKILL.md
   submit-package/
     SKILL.md
   delivery/
